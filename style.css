@@ -1,0 +1,127 @@
+/* =====================================================================
+   오늘의 운세 — 모든 페이지가 함께 쓰는 디자인 (HTML + CSS 전용 사이트)
+   ===================================================================== */
+
+/* ===== 기본 ===== */
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3ead8; color: #2a2a2a; line-height: 1.5;
+       font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
+main { width: 960px; margin: 40px auto 80px; }
+h1 { text-align: center; color: #1f2d5a; letter-spacing: 4px; margin: 0 0 6px; font-size: 34px; }
+.date { text-align: center; font-size: 20px; color: #1f2d5a; margin: 0 0 4px; font-weight: bold; }
+.sub { text-align: center; color: #7a6a4f; margin: 0 0 26px; }
+a { color: #1f2d5a; }
+.topnav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.topnav.one { justify-content: center; }   /* 링크가 하나뿐인 페이지(메인·날짜)는 가운데 */
+.topnav a { text-decoration: none; font-weight: bold; }
+.topnav a:hover { text-decoration: underline; }
+
+/* ===== 띠 선택 + 결과 카드 =====
+   HTML 순서: 카드 12개 → 안내 문구 → 띠 버튼.  화면에는 order 로 띠 버튼을 맨 위에 보여 준다.
+   카드는 평소에 숨겨 두고, 주소 끝이 #rat 처럼 바뀌면(:target) 그 카드만 보여 준다. */
+.stage { display: flex; flex-direction: column; }
+
+.zodiac { order: -1; display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 10px; margin-bottom: 22px; }
+.zodiac a { display: block; width: 148px; padding: 11px 4px 9px; text-align: center; text-decoration: none;
+            background: #fffaf0; border: 1px solid #c8b88f; border-radius: 10px; color: #1f2d5a; }
+.zodiac a:hover { background: #e9dec2; }
+.zodiac b { display: block; font-size: 19px; }
+.zodiac small { display: block; font-size: 11px; margin-top: 3px; opacity: .65; }
+
+.hint { margin: 0; padding: 70px 0; text-align: center; color: #7a6a4f;
+        border: 2px dashed #c8b88f; border-radius: 14px; }
+
+.card { display: none; scroll-margin-top: 700px; }
+.card:target { display: block; }
+.card:target ~ .hint { display: none; }
+
+/* 선택된 띠 버튼 강조 */
+#rat:target ~ .zodiac a[href="#rat"],
+#ox:target ~ .zodiac a[href="#ox"],
+#tiger:target ~ .zodiac a[href="#tiger"],
+#rabbit:target ~ .zodiac a[href="#rabbit"],
+#dragon:target ~ .zodiac a[href="#dragon"],
+#snake:target ~ .zodiac a[href="#snake"],
+#horse:target ~ .zodiac a[href="#horse"],
+#goat:target ~ .zodiac a[href="#goat"],
+#monkey:target ~ .zodiac a[href="#monkey"],
+#rooster:target ~ .zodiac a[href="#rooster"],
+#dog:target ~ .zodiac a[href="#dog"],
+#pig:target ~ .zodiac a[href="#pig"] {
+  background: #1f2d5a; border-color: #1f2d5a; color: #fff;
+}
+
+/* ===== 결과 카드 안쪽 ===== */
+.card { background: #fffaf0; border: 1px solid #d9c9a3; border-radius: 14px; padding: 26px 34px 28px; }
+.head { display: flex; align-items: center; gap: 20px; }
+.badge { flex: none; width: 78px; height: 78px; border-radius: 50%; text-align: center; line-height: 78px;
+         font-size: 44px; color: #fff; font-family: 'Noto Serif KR', 'Batang', serif; }
+.who { flex: 1; }
+.who h2 { margin: 0; font-size: 28px; color: #1f2d5a; }
+.who p { margin: 2px 0 0; color: #7a6a4f; }
+.total { text-align: right; }
+.total .lab { display: block; font-size: 13px; color: #7a6a4f; }
+.big { font-size: 26px; }
+
+/* 별점: 채워진 별(b)은 금색, 나머지는 연한 색 */
+.st { color: #d9cfb6; letter-spacing: 1px; white-space: nowrap; }
+.st b { color: #d4a017; font-weight: normal; }
+
+.sum { margin: 20px 0 18px; padding: 16px 20px; background: #1f2d5a; color: #fff;
+       border-radius: 10px; font-size: 17px; line-height: 1.7; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cat { background: #fff; border: 1px solid #d9c9a3; border-left-width: 5px; border-radius: 10px; padding: 12px 16px 14px; }
+.cat.hi  { border-left-color: #2e8b57; }   /* 4~5점 */
+.cat.mid { border-left-color: #d4a017; }   /* 3점 */
+.cat.lo  { border-left-color: #d9382c; }   /* 1~2점 */
+.cat h3 { display: flex; justify-content: space-between; align-items: center; margin: 0 0 6px; font-size: 16px; color: #1f2d5a; }
+.cat p { margin: 0; font-size: 15px; line-height: 1.65; }
+
+.lucky { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.lucky li { background: #f3ead8; border-radius: 10px; padding: 10px 12px; text-align: center; font-weight: bold; color: #1f2d5a; }
+.lucky em { display: block; font-style: normal; font-weight: normal; font-size: 12px; color: #7a6a4f; margin-bottom: 4px; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid #b9ad8d;
+      margin-right: 6px; vertical-align: -1px; }
+.word { margin: 18px 0 0; text-align: center; font-size: 16px; color: #1f2d5a; }
+
+/* 오행 색 (띠 동그라미) */
+.el-mok { background: #2e8b57; }  .el-hwa { background: #d9382c; }  .el-to { background: #b8860b; }
+.el-geum { background: #7b8089; } .el-su { background: #1f4e9c; }
+
+/* 행운의 색 동그라미 (순서는 generate.js 의 COLORS 와 같음) */
+.c0 { background: #d9382c; }
+.c1 { background: #f08a24; }
+.c2 { background: #f2c230; }
+.c3 { background: #8bc34a; }
+.c4 { background: #2e8b57; }
+.c5 { background: #5fb3e6; }
+.c6 { background: #1f4e9c; }
+.c7 { background: #1f2d5a; }
+.c8 { background: #7b4fa3; }
+.c9 { background: #f29bb5; }
+.c10 { background: #ffffff; }
+.c11 { background: #222222; }
+.c12 { background: #8b5a2b; }
+.c13 { background: #d4a017; }
+
+/* ===== 달력 ===== */
+.months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.mo { background: #fffaf0; border: 1px solid #d9c9a3; border-radius: 10px; padding: 14px; }
+.mo h3 { margin: 0 0 10px; text-align: center; color: #1f2d5a; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+.cal i { font-style: normal; font-size: 12px; color: #7a6a4f; padding-bottom: 4px; }
+.cal i:first-child { color: #d9382c; }
+.cal a { display: block; padding: 6px 0; border-radius: 4px; text-decoration: none; font-size: 14px; color: #2a2a2a; }
+.cal a.sun { color: #d9382c; }
+.cal a.sat { color: #1f4e9c; }
+.cal a:hover { background: #1f2d5a; color: #fff; }
+.cal a.today { background: #d4a017; color: #fff; font-weight: bold; }
+/* 1일의 요일 위치 (w0 = 일요일부터 시작) */
+.w1 a:first-of-type { grid-column-start: 2; }
+.w2 a:first-of-type { grid-column-start: 3; }
+.w3 a:first-of-type { grid-column-start: 4; }
+.w4 a:first-of-type { grid-column-start: 5; }
+.w5 a:first-of-type { grid-column-start: 6; }
+.w6 a:first-of-type { grid-column-start: 7; }
+
+.note { font-size: 13px; color: #7a6a4f; line-height: 1.8; margin-top: 30px; }
